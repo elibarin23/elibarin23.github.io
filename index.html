@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eli Barin</title>
+<meta name="description" content="Eli Barin. University of Florida, Information Systems '27. Starting a career in tech sales.">
+<style>
+  :root {
+    --ink: #14202b;
+    --muted: #5b6875;
+    --line: #e3e7eb;
+    --accent: #1d4f73;
+    --bg: #ffffff;
+    --soft: #f5f7f9;
+    --max: 980px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  nav .name { font-weight: 650; letter-spacing: .01em; color: var(--ink); }
+  nav ul { display: flex; gap: 26px; list-style: none; font-size: 15px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--ink); text-decoration: none; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  .hero { height: 62vh; min-height: 380px; max-height: 620px; overflow: hidden; }
+  .hero img { object-position: 40% 62%; }
+
+  header.intro { padding: 56px 0 40px; border-bottom: 1px solid var(--line); }
+  header.intro h1 { font-size: 46px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+  header.intro .sub { margin-top: 10px; font-size: 19px; color: var(--muted); }
+  header.intro p.lede { margin-top: 24px; max-width: 680px; font-size: 19px; }
+  .buttons { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 6px; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--ink); color: var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:hover { text-decoration: none; opacity: .85; }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+    font-weight: 600; margin-bottom: 28px;
+  }
+
+  .item { display: grid; grid-template-columns: 200px 1fr; gap: 28px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .item:first-of-type { border-top: 0; padding-top: 0; }
+  .item .when { color: var(--muted); font-size: 15px; }
+  .item h3 { font-size: 19px; font-weight: 650; }
+  .item .role { color: var(--muted); font-size: 15px; margin-bottom: 6px; }
+  .item p { max-width: 640px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .split .photo { aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; }
+  .split h3 { font-size: 24px; margin-bottom: 4px; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: #e8f0f6; padding: 3px 9px; border-radius: 4px; margin-bottom: 14px;
+  }
+  .split p + p { margin-top: 12px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .gallery figure { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; position: relative; }
+  .gallery figure.wide { grid-column: span 2; aspect-ratio: auto; }
+  .gallery figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; font-size: 13px; color: #fff;
+    background: linear-gradient(transparent, rgba(0,0,0,.55));
+  }
+  .interests { margin-top: 22px; color: var(--muted); font-size: 15px; }
+
+  .contact { text-align: left; }
+  .contact p { font-size: 19px; max-width: 640px; }
+  .contact ul { list-style: none; margin-top: 22px; display: grid; gap: 8px; font-size: 17px; }
+  .contact ul span { display: inline-block; width: 90px; color: var(--muted); font-size: 15px; }
+
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    nav ul { gap: 16px; font-size: 14px; }
+    nav ul li.hide-sm { display: none; }
+    header.intro h1 { font-size: 36px; }
+    .item { grid-template-columns: 1fr; gap: 4px; }
+    .split { grid-template-columns: 1fr; gap: 24px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .gallery figure.wide { grid-column: span 2; aspect-ratio: 4 / 3; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Eli Barin</a>
+    <ul>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
+      <li><a href="#next-set">Next Set</a></li>
+      <li class="hide-sm"><a href="#outside">Outside work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero" id="top">
+  <img src="images/surf.jpg" alt="Eli surfing">
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>Eli Barin</h1>
+    <div class="sub">University of Florida, Information Systems '27 &middot; Starting a career in tech sales</div>
+    <p class="lede">
+      I'm a senior at UF's Warrington College of Business, graduating in May 2027. I like working with people,
+      and I like technology, so I'm looking for a sales role at a tech company in New York or Austin, starting
+      summer 2027.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="Eli_Barin_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div class="when">2023 – 2024</div>
+      <div>
+        <h3>Phi Delta Theta, University of Florida</h3>
+        <div class="role">Recruitment Chairman</div>
+        <p>My first real sales job, even though it didn't have that title. I owned recruitment from start to
+          finish: finding people, reaching out, following up and getting commitments. I ran 30+ events and did it
+          full-time in Gainesville the summer of 2024. We grew membership 90% and signed the biggest new-member
+          class in five years.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Summer 2025</div>
+      <div>
+        <h3>Aristol Inc., Tokyo</h3>
+        <div class="role">Consultant</div>
+        <p>Worked on a case for the Japan National Tourism Organization about getting U.S. visitors to spend more
+          and explore more of Japan. Researched traveler behavior and built client-facing marketing and
+          travel-experience strategies.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Summer 2025</div>
+      <div>
+        <h3>George E. Warren, Vero Beach</h3>
+        <div class="role">Summer Intern</div>
+        <p>Supported an oil commodity trading desk. Turned market data into insights for the traders and ran
+          gasoline blend economics in Excel.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Summer 2023</div>
+      <div>
+        <h3>Arthur Rutenberg Homes, Vero Beach</h3>
+        <div class="role">Summer Intern</div>
+        <p>Researched what luxury-home buyers wanted. That research went into two new home designs.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">2025 – 2026</div>
+      <div>
+        <h3>Dedicated Leaders of Tomorrow</h3>
+        <div class="role">Co-Founder &amp; Director of Recruitment</div>
+        <p>Co-founded a local branch of a national leadership organization and ran its outreach.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="next-set">
+    <h2>Project</h2>
+    <div class="split">
+      <div class="photo"><img src="images/beach.jpg" alt="Heading out for a surf session"></div>
+      <div>
+        <span class="tag">In development</span>
+        <h3>Next Set</h3>
+        <p>A surf journal app. After a session you log the conditions, your board, how it went and what you want
+          to work on, and over time it turns into a record of how you're improving.</p>
+        <p>I started it because I wanted it myself. I'm building it with AI tools and no engineering team, which
+          has taught me a lot about how software actually gets made, and how far AI can take one person.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="outside">
+    <h2>Outside work</h2>
+    <div class="split" style="margin-bottom: 40px;">
+      <div class="photo"><img src="images/alaska.jpg" alt="Eli on the NOLS Alaska expedition" style="object-position: 50% 40%;"></div>
+      <div>
+        <h3>NOLS Alaska</h3>
+        <p>In summer 2026 I spent 30 days on a wilderness expedition in Alaska and led the group for four days
+          of it. It was the hardest thing I've ever done, mentally and physically. I came home knowing I can lead,
+          and that I do my best work when things get hard.</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure><img src="images/snook.jpg" alt="Eli holding a snook" style="object-position: 35% 50%;"><figcaption>Snook</figcaption></figure>
+      <figure><img src="images/grouper.jpg" alt="Eli holding a grouper"><figcaption>Grouper</figcaption></figure>
+      <figure><img src="images/ski.jpg" alt="Skiing" style="object-position: 55% 60%;"><figcaption>Skiing</figcaption></figure>
+      <figure><img src="images/tokyo.jpg" alt="With the Aristol team in Tokyo" style="object-position: 50% 35%;"><figcaption>Tokyo, summer 2025</figcaption></figure>
+    </div>
+    <p class="interests">Also: golf, chess, investing and economics.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>If you're hiring for sales or business development, or you just want to talk, I'd like to hear from you.</p>
+    <ul>
+      <li><span>Email</span><a href="mailto:elibarin23@gmail.com">elibarin23@gmail.com</a></li>
+      <li><span>Phone</span><a href="tel:+17725633890">(772) 563-3890</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/eli-barin-427012293" target="_blank" rel="noopener">linkedin.com/in/eli-barin-427012293</a></li>
+      <li><span>Resume</span><a href="Eli_Barin_Resume.pdf" target="_blank" rel="noopener">Download PDF</a></li>
+    </ul>
+  </section>
+
+  <footer>Eli Barin &middot; Vero Beach, FL &amp; Gainesville, FL</footer>
+</div>
+
+</body>
+</html>
